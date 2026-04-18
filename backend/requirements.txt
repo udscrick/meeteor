@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+websockets
+mlx-whisper
+mlx
+requests
+jinja2
+pydub

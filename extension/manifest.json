@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "AI Meeting Assistant Recorder",
+  "version": "1.0",
+  "description": "Records active tab audio and streams it to a local AI backend.",
+  "permissions": [
+    "activeTab",
+    "tabCapture",
+    "offscreen"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

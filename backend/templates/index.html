@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Meeting Assistant Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f3f4f6; font-family: 'Inter', -apple-system, sans-serif; }
+    </style>
+</head>
+<body class="text-gray-800">
+    <div class="max-w-5xl mx-auto py-10 px-6">
+        <header class="flex items-center justify-between mb-10">
+            <div>
+                <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight">AI Meeting Assistant</h1>
+                <p class="text-gray-500 mt-2">Transcribe and Summarize Google Meet sessions locally</p>
+            </div>
+            <div class="bg-blue-100 text-blue-700 px-4 py-2 rounded-lg font-medium text-sm flex items-center shadow-sm">
+                <span class="w-2 h-2 bg-blue-500 rounded-full mr-2 animate-pulse"></span> Service Active
+            </div>
+        </header>
+
+        {% if meetings %}
+            <div class="space-y-8">
+                {% for meeting in meetings | reverse %}
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
+                        <h2 class="text-lg font-bold text-gray-800">Meeting Output</h2>
+                        <span class="text-sm text-gray-500">{{ meeting.date }}</span>
+                    </div>
+                    
+                    <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3">AI Summary</h3>
+                            <div class="prose prose-sm text-gray-700 whitespace-pre-wrap">{{ meeting.summary }}</div>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3">Full Transcript</h3>
+                            <div class="prose prose-sm text-gray-600 max-h-64 overflow-y-auto whitespace-pre-wrap p-4 bg-gray-50 rounded-lg border border-gray-100">{{ meeting.transcript }}</div>
+                        </div>
+                    </div>
+                    <div class="px-6 py-3 bg-gray-50 border-t border-gray-100">
+                        <audio controls class="w-full h-8" src="/{{ meeting.audio_file }}">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center">
+                <svg class="mx-auto h-12 w-12 text-gray-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                </svg>
+                <h3 class="mt-2 text-sm font-semibold text-gray-900">No meetings recorded via Chrome Extension yet.</h3>
+                <p class="mt-1 text-sm text-gray-500">To get started, click the AI Meeting Assistant extension icon, and record a tab.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { width: 250px; padding: 15px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; text-align: center; background: #fafafa; }
+    h3 { margin-top: 0; color: #111; }
+    button { padding: 12px 20px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; border-radius: 8px; margin-top: 10px; width: 100%; transition: 0.2s ease; }
+    #startBtn { background: #1a73e8; color: white; box-shadow: 0 4px 6px rgba(26,115,232,0.2); }
+    #startBtn:hover { background: #1557b0; }
+    #stopBtn { background: #ea4335; color: white; display: none; box-shadow: 0 4px 6px rgba(234,67,53,0.2); }
+    #stopBtn:hover { background: #c5221f; }
+    #status { margin-top: 15px; font-size: 13px; color: #5f6368; font-weight: 500; }
+    #dashboardBtn { background: #e8f0fe; color: #1a73e8; margin-top: 15px; }
+    #dashboardBtn:hover { background: #d2e3fc; }
+  </style>
+</head>
+<body>
+  <h3>Meeting Assistant</h3>
+  <button id="startBtn">🔴 Record Tab Audio</button>
+  <button id="stopBtn">⏹ Stop & Summarize</button>
+  <div id="status">Ready to capture...</div>
+  
+  <button id="dashboardBtn">Open Dashboard</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
